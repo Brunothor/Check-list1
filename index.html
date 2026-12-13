@@ -99,11 +99,12 @@ const FIXOS=[{fixo:true,diario:true,bso:'Diário',nome:'Check-list veicular',url
 let itens=[],editando=null,apagar=null;
 try{itens=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
 const DIA='veicular-feito',REAL='checklists-realizados';
-let feitos={};
+let feitos={},reg=[];try{reg=JSON.parse(localStorage.getItem('checklists-registro'))||[]}catch(e){}
 try{feitos=JSON.parse(localStorage.getItem(REAL))||{}}catch(e){}
 let feito='';
 try{feito=localStorage.getItem(DIA)||''}catch(e){}
 const hoje=()=>new Date().toLocaleDateString('pt-BR');
+if(!reg.length)Object.keys(feitos).forEach(k=>{if(k.includes('|'))reg.push({k,d:feitos[k],h:''})});
 const HIST='veicular-historico',INI='veicular-inicio';let hist={},inicio=0;
 try{hist=JSON.parse(localStorage.getItem(HIST))||{};if(feito){hist[feito]=1;localStorage.setItem(HIST,JSON.stringify(hist));localStorage.removeItem(DIA)}inicio=+localStorage.getItem(INI)||0}catch(e){}
 if(!inicio){const t=new Date();t.setHours(0,0,0,0);inicio=t.getTime();try{localStorage.setItem(INI,inicio)}catch(e){}}
@@ -125,6 +126,16 @@ function render(){
   $('lista').replaceChildren(...vis.map(i=>{
     const li=el('li'),row=el('div','','row');
     const a=el('a','Abrir check-list','open');a.href=i.url;a.target='_blank';a.rel='noopener';
+    a.onclick=e=>{
+      if(i.diario){if(hist[hoje()]){e.preventDefault();$('msg').textContent='O check-list veicular já foi realizado hoje. Use “Desfazer” para liberar de novo.';return}hist[hoje()]=1;try{localStorage.setItem(HIST,JSON.stringify(hist))}catch(x){}setTimeout(render,0);return}
+      const porB=i.bso==='BSOs',s=selBso[i.url]||'';
+      if(porB&&!s){e.preventDefault();$('msg').textContent='Selecione o BSO antes de abrir o check-list.';return}
+      if(porB&&feitos[i.url+'|'+s]){e.preventDefault();$('msg').textContent='Este check-list já foi realizado neste BSO. Use “Desfazer último” para liberar de novo.';return}
+      const k2=porB?i.url+'|'+s:i.url,t=new Date(),r={k:k2,d:hoje(),h:t.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
+      reg.push(r);feitos[k2]=r.d;
+      try{localStorage.setItem(REAL,JSON.stringify(feitos));localStorage.setItem('checklists-registro',JSON.stringify(reg))}catch(x){}
+      $('msg').textContent='';setTimeout(render,0);
+    };
     const ed=el('button','Editar');ed.onclick=()=>{
       editando=i;$('bso').value=i.bso;$('nome').value=i.nome;$('url').value=i.url;
       $('titulo').textContent='Editar check-list';$('painel').open=true;$('painel').scrollIntoView();
@@ -139,7 +150,7 @@ function render(){
       const b=el('button',ok?'Desfazer':'Marcar como realizado');
       b.onclick=()=>{if(ok)delete hist[hoje()];else hist[hoje()]=1;try{localStorage.setItem(HIST,JSON.stringify(hist))}catch(e){$('msg').textContent='Não foi possível salvar neste aparelho.'}render()};
       li.style.borderLeftColor=ok?'#1f9d55':'#d92d20';
-      li.insertBefore(st,row);row.append(b);
+      li.insertBefore(st,row);if(ok){a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.style.opacity='.45';a.textContent='Já realizado hoje';row.append(b)}
       li.insertBefore(el('div','Fazer no início do expediente'),st);
       const dt=document.createElement('details'),ul2=el('ul');dt.style.marginTop='10px';dt.append(el('summary','Histórico'));ul2.style.margin='8px 0 0';
       for(let n=0;n<31;n++){const d=new Date();d.setDate(d.getDate()-n);d.setHours(0,0,0,0);if(d.getTime()<inicio)break;
@@ -149,11 +160,16 @@ function render(){
     }else{
       const porBso=i.bso==='BSOs',sel=selBso[i.url]||'',kk=porBso?i.url+'|'+sel:i.url,data=feitos[kk];
       if(porBso){const s=document.createElement('select');s.setAttribute('aria-label','BSO realizada');s.append(new Option('Selecione o BSO',''),...NBSO.map(x=>new Option(x,x)));s.value=sel;s.onchange=()=>{selBso[i.url]=s.value;render()};s.style.marginTop='8px';li.insertBefore(s,row);const fe=NBSO.filter(x=>feitos[i.url+'|'+x]);if(fe.length)li.insertBefore(el('small','Realizado em: '+fe.join(', ')),s)}
-      const b=el('button',data?'Desfazer':'Marcar como realizado');
-      b.onclick=()=>{if(porBso&&!sel)return;if(data)delete feitos[kk];else feitos[kk]=hoje();try{localStorage.setItem(REAL,JSON.stringify(feitos))}catch(e){$('msg').textContent='Não foi possível salvar neste aparelho.'}render()};
-      if(porBso&&!sel)b.disabled=true;
+      const b=el('button','Marcar como realizado');
+      b.onclick=()=>{if(porBso&&!sel)return;const t=new Date(),r={k:kk,d:hoje(),h:t.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};reg.push(r);feitos[kk]=r.d;try{localStorage.setItem(REAL,JSON.stringify(feitos));localStorage.setItem('checklists-registro',JSON.stringify(reg))}catch(e){$('msg').textContent='Não foi possível salvar neste aparelho.'}render()};
+      if(porBso&&!sel){b.disabled=true;a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.style.opacity='.45'}
+      else if(porBso&&data){a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.style.opacity='.45';a.textContent='Já realizado neste BSO'}
+      const ub=data?el('button','Desfazer último'):null;
+      if(ub)ub.onclick=()=>{const ix=reg.map(r=>r.k).lastIndexOf(kk);if(ix>=0)reg.splice(ix,1);const p=reg.filter(r=>r.k===kk).pop();if(p)feitos[kk]=p.d;else delete feitos[kk];try{localStorage.setItem(REAL,JSON.stringify(feitos));localStorage.setItem('checklists-registro',JSON.stringify(reg))}catch(e){}render()};
+      const hs=reg.filter(r=>porBso?r.k.startsWith(i.url+'|'):r.k===i.url).slice(-50).reverse();
+      if(hs.length){const dt=document.createElement('details');dt.style.marginTop='10px';dt.append(el('summary','Histórico ('+hs.length+')'));const u2=el('ul');u2.style.margin='8px 0 0';hs.forEach(r=>{const x=el('li',(porBso?r.k.split('|').pop()+' — ':'')+r.d+(r.h?' às '+r.h:''));x.style.borderLeftColor='#1f9d55';u2.append(x)});dt.append(u2);li.append(dt)}
       if(data){li.style.borderLeftColor='#1f9d55';li.insertBefore(el('div','● Realizado em '+data,'status ok'),row)}
-      row.append(b);
+      if(ub)row.append(ub);
     }
     return li;
   }));
