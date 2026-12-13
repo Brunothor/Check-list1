@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Check-lists e BSOs</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f2f0;--card:#fff;--ink:#232323;--mute:#5f5f5f;--line:#d4d4d0;--sign:#3a3a3a;--hi:#e8dd3a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161616;--card:#222;--ink:#f0f0ee;--mute:#a8a8a4;--line:#3d3d3d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161616;--card:#222;--ink:#f0f0ee;--mute:#a8a8a4;--line:#3d3d3d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Open Sans',system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+header{background:linear-gradient(160deg,#555,#2b2b2b);color:#fff;border-radius:18px;padding:16px;display:flex;align-items:center;gap:14px}
+header h1{margin:0;font-size:1.5rem;font-weight:800;line-height:1.15}header img{width:56px;height:56px;border-radius:50%;flex:none}header p{margin:2px 0 0;font-size:.85rem;opacity:.8}
+label{display:block;font-weight:600;margin:14px 0 4px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;padding:10px}
+button,a.open{font:inherit;font-weight:600;border-radius:8px;padding:9px 14px;border:2px solid var(--line);background:none;color:var(--ink);cursor:pointer;text-decoration:none}
+a.open,button.main{background:var(--hi);border-color:var(--hi);color:#17211c}
+:focus-visible{outline:3px solid #e2492d;outline-offset:2px}
+ul{list-style:none;padding:0;margin:16px 0}
+li{background:var(--card);border-left:6px solid var(--hi);border-radius:8px;padding:12px;margin-bottom:10px}
+li strong{display:block;overflow-wrap:anywhere}
+li small{color:var(--mute)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+details{border-top:2px solid var(--line);padding-top:12px}
+summary{font-weight:800;cursor:pointer}
+#msg{color:var(--mute)}
+.status{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:99px;color:#fff;font-weight:800}
+.status.ok{background:#18794e}.status.no{background:#c4281c}
+#rel{display:none}
+body.relaberto main>*:not(#rel){display:none}
+body.relaberto #rel{display:block}
+.relhead{display:flex;align-items:center;gap:12px;background:#3a3a3a;color:#fff;padding:12px;border-radius:12px}
+.relhead img{width:48px;height:48px;border-radius:50%}
+.relhead h2{margin:0;font-size:1.1rem}.relhead p{margin:2px 0 0}
+.relitem{margin-top:16px;break-inside:avoid}
+.relitem h3{margin:0 0 4px;font-size:1rem}.relitem p{margin:0 0 6px}
+.relitem img{display:block;width:100%;max-height:380px;object-fit:contain;border-radius:8px}
+@media print{.noprint{display:none!important}body{background:#fff!important}#rel .relitem *{color:#000!important}.relhead,.relhead *{color:#fff!important}}
+.thumb{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:8px;margin-top:8px}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%85%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<main>
+<div id="rel"></div>
+<header><img src="data:image/jpeg;base64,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" alt="Capitani"><div><h1>Check-lists e BSOs</h1><p>Capitani</p></div></header>
+<nav class="row"><button id="tabCheck" class="main" aria-pressed="true">Check-lists</button><button id="tabLocal" aria-pressed="false">Localizações</button><button id="tabFoto" aria-pressed="false">Fotos</button></nav>
+<div id="abaCheck">
+
+<label for="grupo">Grupo de check-list</label>
+<select id="grupo"></select>
+<label for="busca">Pesquisar check-list</label>
+<input id="busca" type="search" placeholder="Digite o nome">
+
+<ul id="lista"></ul>
+<p id="msg" role="status"></p>
+
+<details id="painel">
+<summary id="titulo">Adicionar check-list</summary>
+<form id="form">
+<label for="bso">Grupo de check-list</label>
+<input id="bso" required list="grupos" placeholder="Ex.: BSOs">
+<datalist id="grupos"></datalist>
+<label for="nome">Nome do check-list</label>
+<input id="nome" required placeholder="Ex.: Gerador">
+<label for="url">Link</label>
+<input id="url" type="url" required pattern="https?://.+" placeholder="https://">
+<div class="row"><button class="main">Salvar check-list</button><button type="button" id="cancelar">Cancelar</button></div>
+</form>
+</details>
+</div>
+<div id="abaLocal" hidden>
+<label for="rod">Rodovia (Ecovias das Gerais)</label>
+<select id="rod"><option value="">Todas</option><option>BR-251</option><option>BR-116</option></select>
+<label for="buscaLocal">Pesquisar localização</label>
+<input id="buscaLocal" type="search" placeholder="Ex.: BSO05, P04, Medina, Km 192">
+<ul id="locais"></ul>
+<p id="msgLocal" role="status"></p>
+</div>
+<div id="abaFoto" hidden>
+<label for="bsoFoto">BSO</label>
+<select id="bsoFoto"></select>
+<label for="dataFoto">Data</label>
+<input id="dataFoto" type="date">
+<p id="resumo" class="status no"></p>
+<ul id="cartoes"></ul>
+<div class="row"><button id="relatorio" class="main">Gerar relatório em PDF</button><button id="compartilhar">Compartilhar fotos deste dia</button></div>
+<p id="msgFoto" role="status"></p>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='checklists-bso';
+const NBSO=Array.from({length:14},(_,n)=>'BSO'+String(n+1).padStart(2,'0')),selBso={};
+const FIXOS=[{fixo:true,diario:true,bso:'Diário',nome:'Check-list veicular',url:'https://sensational-starburst-369b97.netlify.app/'},{fixo:true,bso:'BSOs',nome:'Checklist Técnico de BSOs (Formulário Técnico)',url:'https://forms.cloud.microsoft/pages/responsepage.aspx?id=C7B9v8xt9EGBSIZTuz1lN0Sem8J7xfRJvsuG3KV0EINUMEE5OUtMMUk4WEJCRTJTSkEyTFpPUjdUNS4u&route=shorturl'},{fixo:true,bso:'BSOs',nome:'Check-list BSOs',url:'https://forms.cloud.microsoft/r/wPDVihfRWn'},{fixo:true,bso:'BSOs',nome:'Checklist de Implantação de Bases (BSOs)',url:'https://forms.cloud.microsoft/pages/responsepage.aspx?id=C7B9v8xt9EGBSIZTuz1lN0Sem8J7xfRJvsuG3KV0EINUMTNOUDRUSE5WOEFOSk8yTUxaTE9aUFlYQy4u&route=shorturl'}];
+let itens=[],editando=null,apagar=null;
+try{itens=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const DIA='veicular-feito',REAL='checklists-realizados';
+let feitos={};
+try{feitos=JSON.parse(localStorage.getItem(REAL))||{}}catch(e){}
+let feito='';
+try{feito=localStorage.getItem(DIA)||''}catch(e){}
+const hoje=()=>new Date().toLocaleDateString('pt-BR');
+const HIST='veicular-historico',INI='veicular-inicio';let hist={},inicio=0;
+try{hist=JSON.parse(localStorage.getItem(HIST))||{};if(feito){hist[feito]=1;localStorage.setItem(HIST,JSON.stringify(hist));localStorage.removeItem(DIA)}inicio=+localStorage.getItem(INI)||0}catch(e){}
+if(!inicio){const t=new Date();t.setHours(0,0,0,0);inicio=t.getTime();try{localStorage.setItem(INI,inicio)}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+setInterval(()=>render(),60000);
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function salvar(){try{localStorage.setItem(KEY,JSON.stringify(itens))}catch(e){$('msg').textContent='Não foi possível salvar neste aparelho.'}}
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function grupos(){
+  const g=[...new Set([...FIXOS,...itens].map(i=>i.bso))].sort((a,b)=>a.localeCompare(b,'pt',{numeric:true}));
+  const atual=$('grupo').value;
+  $('grupo').replaceChildren(new Option('Todos os grupos',''),...g.map(x=>new Option(x,x)));
+  $('grupo').value=g.includes(atual)?atual:'';
+  $('grupos').replaceChildren(...g.map(x=>new Option(x,x)));
+}
+function render(){
+  const g=$('grupo').value,q=norm($('busca').value);
+  const vis=[...FIXOS,...itens].filter(i=>(!g||i.bso===g)&&norm(i.nome).includes(q));
+  $('lista').replaceChildren(...vis.map(i=>{
+    const li=el('li'),row=el('div','','row');
+    const a=el('a','Abrir check-list','open');a.href=i.url;a.target='_blank';a.rel='noopener';
+    const ed=el('button','Editar');ed.onclick=()=>{
+      editando=i;$('bso').value=i.bso;$('nome').value=i.nome;$('url').value=i.url;
+      $('titulo').textContent='Editar check-list';$('painel').open=true;$('painel').scrollIntoView();
+    };
+    const del=el('button',apagar===i?'Confirmar exclusão':'Excluir');del.onclick=()=>{
+      if(apagar!==i){apagar=i;render();return}
+      itens=itens.filter(x=>x!==i);if(editando===i)limpar();salvar();grupos();render();
+    };
+    row.append(a);if(!i.fixo)row.append(ed,del);li.append(el('strong',i.nome),el('small',i.bso),row);
+    if(i.diario){
+      const ok=!!hist[hoje()],st=el('div',ok?'● Realizado hoje':'● Não realizado hoje','status '+(ok?'ok':'no'));
+      const b=el('button',ok?'Desfazer':'Marcar como realizado');
+      b.onclick=()=>{if(ok)delete hist[hoje()];else hist[hoje()]=1;try{localStorage.setItem(HIST,JSON.stringify(hist))}catch(e){$('msg').textContent='Não foi possível salvar neste aparelho.'}render()};
+      li.style.borderLeftColor=ok?'#1f9d55':'#d92d20';
+      li.insertBefore(st,row);row.append(b);
+      li.insertBefore(el('div','Fazer no início do expediente'),st);
+      const dt=document.createElement('details'),ul2=el('ul');dt.style.marginTop='10px';dt.append(el('summary','Histórico'));ul2.style.margin='8px 0 0';
+      for(let n=0;n<31;n++){const d=new Date();d.setDate(d.getDate()-n);d.setHours(0,0,0,0);if(d.getTime()<inicio)break;
+        const s=d.toLocaleDateString('pt-BR'),f=!!hist[s],x=el('li',s+' — '+(f?'Realizado':(n===0?'Pendente':'Não realizado')));
+        x.style.borderLeftColor=f?'#1f9d55':'#d92d20';ul2.append(x)}
+      dt.append(ul2);li.append(dt);
+    }else{
+      const porBso=i.bso==='BSOs',sel=selBso[i.url]||'',kk=porBso?i.url+'|'+sel:i.url,data=feitos[kk];
+      if(porBso){const s=document.createElement('select');s.setAttribute('aria-label','BSO realizada');s.append(new Option('Selecione o BSO',''),...NBSO.map(x=>new Option(x,x)));s.value=sel;s.onchange=()=>{selBso[i.url]=s.value;render()};s.style.marginTop='8px';li.insertBefore(s,row);const fe=NBSO.filter(x=>feitos[i.url+'|'+x]);if(fe.length)li.insertBefore(el('small','Realizado em: '+fe.join(', ')),s)}
+      const b=el('button',data?'Desfazer':'Marcar como realizado');
+      b.onclick=()=>{if(porBso&&!sel)return;if(data)delete feitos[kk];else feitos[kk]=hoje();try{localStorage.setItem(REAL,JSON.stringify(feitos))}catch(e){$('msg').textContent='Não foi possível salvar neste aparelho.'}render()};
+      if(porBso&&!sel)b.disabled=true;
+      if(data){li.style.borderLeftColor='#1f9d55';li.insertBefore(el('div','● Realizado em '+data,'status ok'),row)}
+      row.append(b);
+    }
+    return li;
+  }));
+  $('msg').textContent=vis.length?'':'Nada encontrado. Mude o grupo ou a pesquisa.';
+}
+function limpar(){editando=null;$('form').reset();$('titulo').textContent='Adicionar check-list';$('painel').open=false}
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const d={bso:$('bso').value.trim(),nome:$('nome').value.trim(),url:$('url').value.trim()};
+  if(!d.bso||!d.nome)return;
+  if(editando)Object.assign(editando,d);else itens.push(d);
+  salvar();limpar();grupos();render();
+};
+$('cancelar').onclick=limpar;
+$('grupo').onchange=$('busca').oninput=()=>{apagar=null;render()};
+grupos();render();
+
+const LOCAIS=`BSO01|BR-251|247+400|C|-15.98958889,-41.82197500
+BSO02|BR-251|295+400|D|-16.06356944,-42.20481944
+BSO03|BR-251|338+950|C|-16.25601389,-42.45416389
+BSO04|BR-251|392+800|C|-16.23386667,-42.85094167
+BSO05|BR-251|450+000|D|-16.42230000,-43.28750000
+BSO06|BR-251|496+500|C|-16.56522500,-43.61882222
+BSO07|BR-251|512+700|D|-16.65751111,-43.72563333
+BSO08|BR-116|34+600|C|-15.93781944,-41.40012778
+BSO09|BR-116|87+450|C|-16.33238889,-41.46971667
+BSO10|BR-116|142+150|C|-16.78440000,-41.48270000
+BSO11|BR-116|192+200|D|-17.17743611,-41.49517500
+BSO12|BR-116|248+650|C|-17.62821944,-41.49879722
+BSO13|BR-116|302+100|C|-18.01695278,-41.63132500
+BSO14|BR-116|355+400|D|-18.42308889,-41.82846111
+P01 – Governador Valadares|BR-116|384+850|C|-18.64050000,-41.95461667
+P02 – Itambacuri|BR-116|311+000|C|-18.09860556,-41.68963611
+P03 – Catuji|BR-116|214+100|D|-17.35461389,-41.53102778
+P04 – Itaobim|BR-116|111+850|C|-16.49675556,-41.50932778
+P05 – Medina|BR-116|55+000|D|-16.09951389,-41.44650000
+P06 – Santa Cruz de Salinas|BR-251|236+300|D|-15.97800556,-41.73026667
+P07 – Salinas|BR-251|321+700|D|-16.19361111,-42.34583889
+P08 – Grão Mogol|BR-251|397+700|D|-16.21805000,-42.88647222
+P09 – Francisco Sá|BR-251|492+050|C|-16.64778889,-43.71094444`.split('\n').map(l=>l.split('|'));
+function locais(){
+  const r=$('rod').value,q=norm($('buscaLocal').value.trim());
+  const vis=LOCAIS.map(([nome,rod,km,s,ll])=>({nome,rod,ll,info:rod+', Km '+km+', '+(s==='C'?'Crescente':'Decrescente')}))
+    .filter(p=>(!r||p.rod===r)&&norm(p.nome+' '+p.info).includes(q));
+  $('locais').replaceChildren(...vis.map(p=>{
+    const li=el('li'),row=el('div','','row'),a=el('a','Abrir no Waze','open');
+    a.href='https://waze.com/ul?ll='+p.ll+'&navigate=yes';a.target='_blank';a.rel='noopener';
+    row.append(a);li.append(el('strong',p.nome),el('small',p.info),row);return li;
+  }));
+  $('msgLocal').textContent=vis.length?'':'Nada encontrado. Mude a rodovia ou a pesquisa.';
+}
+function aba(local){
+  $('abaCheck').hidden=local;$('abaLocal').hidden=!local;
+  [['tabCheck',!local],['tabLocal',local]].forEach(([id,on])=>{$(id).className=on?'main':'';$(id).setAttribute('aria-pressed',on)});
+}
+$('tabCheck').onclick=()=>aba(false);$('tabLocal').onclick=()=>aba(true);
+$('rod').onchange=$('buscaLocal').oninput=locais;
+locais();
+
+const isoHoje=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const br=iso=>iso.split('-').reverse().join('/');
+const ITENS=[['comb','Nível de combustível do gerador externo'],['hor','Horímetro do gerador externo'],['totem','Totem']];
+const dbp=new Promise(ok=>{try{const r=indexedDB.open('fotos-bso',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}catch(e){ok(null)}});
+async function ler(k){const d=await dbp;if(!d)return null;return new Promise(ok=>{const r=d.transaction('f').objectStore('f').get(k);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null)})}
+async function gravar(k,v){const d=await dbp;if(!d)throw 0;return new Promise((ok,er)=>{const t=d.transaction('f','readwrite');t.objectStore('f').put({...v,dia:hoje()},k);t.oncomplete=ok;t.onerror=()=>er(t.error)})}
+function reduz(f){return new Promise((ok,er)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.7))};im.onerror=er;im.src=u})}
+function comUnidade(inp,u){const w=el('div','','row');w.style.cssText='flex-wrap:nowrap;align-items:center;margin-top:8px';inp.style.marginTop='0';inp.style.flex='1';w.append(inp,el('strong',u));return w}
+async function fotos(){
+  const b=$('bsoFoto').value,cards=[];let falta=0;const d=$('dataFoto').value||isoHoje(),edit=d===isoHoje();
+  for(const [id,nome] of ITENS){
+    const k=d+'|'+b+'|'+id;let v=await ler(k);if(!v){const w=await ler(b+'|'+id);if(w&&w.dia===br(d))v=w}if(!v)v={};
+    const ok=!!v.foto&&(!id.startsWith('comb')||(v.pct!==undefined&&v.pct!==''));if(!ok)falta++;
+    const li=el('li');li.style.borderLeftColor=ok?'#1f9d55':'#d92d20';
+    li.append(el('strong',nome),el('div',ok?'● Feito':(edit?'● Pendente':'● Não realizado'),'status '+(ok?'ok':'no')));
+    if(id.startsWith('comb')){
+      const n=document.createElement('input');n.type='number';n.min=0;n.max=100;n.inputMode='numeric';n.placeholder='Nível em %';n.value=v.pct??'';n.setAttribute('aria-label','Nível de combustível em %');n.style.marginTop='8px';
+      n.onchange=async()=>{const p=Math.max(0,Math.min(100,parseFloat(n.value)));try{await gravar(k,{...v,pct:isNaN(p)?'':p})}catch(e){$('msgFoto').textContent='Não foi possível salvar neste aparelho.'}fotos()};
+      li.append(comUnidade(n,'%'));
+    }
+    if(!id.startsWith('comb')){
+      const o=document.createElement('input');o.type='text';o.value=v.obs??'';o.style.marginTop='8px';
+      o.placeholder=id.startsWith('hor')?'Leitura do horímetro (horas)':'Estado de funcionamento / observação';
+      o.setAttribute('aria-label',o.placeholder);
+      o.onchange=async()=>{v.obs=o.value.trim();try{await gravar(k,v)}catch(e){$('msgFoto').textContent='Não foi possível salvar neste aparelho.'}};
+      li.append(id.startsWith('hor')?comUnidade(o,'h'):o);
+    }
+    if(v.foto){const im=new Image();im.src=v.foto;im.alt=nome;im.className='thumb';li.append(im)}
+    const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.setAttribute('capture','environment');inp.hidden=true;const gal=document.createElement('input');gal.type='file';gal.accept='image/*';gal.hidden=true;
+    gal.onchange=()=>inp.onchange.call(gal);inp.onchange=async function(){const f=this.files[0];if(!f)return;try{await gravar(k,{...v,foto:await reduz(f)})}catch(e){$('msgFoto').textContent='Não foi possível salvar a foto.'}fotos()};
+    const bt=el('button',v.foto?'Refazer foto':'Tirar foto',v.foto?'':'main');bt.style.marginTop='10px';bt.onclick=()=>inp.click();const bg=el('button','Escolher da galeria');bg.style.cssText='margin-top:10px;margin-left:8px';bg.onclick=()=>gal.click();
+    if(!edit)li.querySelectorAll('input').forEach(i=>i.disabled=true);
+    if(edit)li.append(bt,bg,gal,inp);cards.push(li);
+  }
+  $('cartoes').replaceChildren(...cards);
+  $('resumo').textContent=falta?'● Faltam '+falta+' de '+ITENS.length+' itens'+(edit?' hoje':' neste dia'):'● Todos os itens feitos';
+  $('resumo').className='status '+(falta?'no':'ok');
+}
+$('bsoFoto').replaceChildren(...LOCAIS.filter(l=>l[0].startsWith('BSO')).map(l=>new Option(l[0],l[0])));
+$('dataFoto').max=$('dataFoto').value=isoHoje();$('dataFoto').onchange=()=>{$('msgFoto').textContent='';fotos()};
+$('bsoFoto').onchange=()=>{$('msgFoto').textContent='';fotos()};
+$('compartilhar').onclick=async()=>{
+  const b=$('bsoFoto').value,d=$('dataFoto').value||isoHoje(),files=[],tx=[b+' – '+br(d)];
+  for(const [id,nome] of ITENS){const v=(await ler(d+'|'+b+'|'+id))||await ler(b+'|'+id);if(!v||v.dia!==br(d))continue;
+    if(v.pct!==undefined&&v.pct!=='')tx.push(nome+': '+v.pct+'%');
+    if(v.obs)tx.push(nome+': '+v.obs+(id.startsWith('hor')?' h':''));
+    if(v.foto){const bin=atob(v.foto.split(',')[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);files.push(new File([u],b+'-'+id+'.jpg',{type:'image/jpeg'}))}}
+  try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,text:tx.join('\n')})}else $('msgFoto').textContent='Compartilhar não é aceito neste aparelho.'}
+  catch(e){if(e.name!=='AbortError')$('msgFoto').textContent='Não foi possível compartilhar.'}
+};
+async function relatorio(){
+  const b=$('bsoFoto').value,d=$('dataFoto').value||isoHoje(),box=$('rel');
+  const bar=el('div','','row noprint'),voltar=el('button','Voltar');
+  voltar.onclick=()=>document.body.classList.remove('relaberto');
+  const imp=el('button','Imprimir / salvar PDF','main');imp.onclick=()=>window.print();bar.append(voltar,imp);
+  const hd=el('div','','relhead'),logo=new Image(),t=el('div');
+  logo.src=document.querySelector('header img').src;logo.alt='Capitani';
+  t.append(el('h2','Relatório de check-list de fotos'),el('p',b+' — '+br(d)));hd.append(logo,t);
+  box.replaceChildren(bar,hd);
+  for(const [id,nome] of ITENS){
+    const w=(await ler(d+'|'+b+'|'+id))||await ler(b+'|'+id),v=w&&w.dia===br(d)?w:{};
+    const fuel=id.startsWith('comb'),hor=id.startsWith('hor'),sec=el('section','','relitem');
+    const txt=fuel?(v.pct!==undefined&&v.pct!==''?v.pct+' %':'Não informado'):(v.obs?v.obs+(hor?' h':''):'Não informado');
+    sec.append(el('h3',nome),el('p',txt));
+    if(v.foto){const im=new Image();im.src=v.foto;im.alt=nome;sec.append(im)}else sec.append(el('p','Sem foto registrada'));
+    box.append(sec);
+  }
+  $('msgFoto').textContent='';document.body.classList.add('relaberto');window.scrollTo(0,0);
+}
+async function relatorioPDF(){
+  const b=$('bsoFoto').value,d=$('dataFoto').value||isoHoje(),J=window.jspdf&&window.jspdf.jsPDF;
+  if(!J){$('msgFoto').textContent='Não foi possível carregar o gerador de PDF. Verifique a internet.';return}
+  $('msgFoto').textContent='Gerando o PDF...';
+  try{
+    const doc=new J({unit:'mm',format:'a4'});
+    doc.setFillColor(58,58,58);doc.rect(0,0,210,28,'F');
+    try{doc.addImage(document.querySelector('header img').src,'JPEG',10,4,20,20)}catch(e){}
+    doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('Relatório de check-list de fotos',36,14);
+    doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(b+' - '+br(d),36,21);
+    let y=38;doc.setTextColor(30);
+    for(const [id,nome] of ITENS){
+      const w=(await ler(d+'|'+b+'|'+id))||await ler(b+'|'+id),v=w&&w.dia===br(d)?w:{};
+      let dim=null;if(v.foto){const p=doc.getImageProperties(v.foto),s=Math.min(110/p.width,70/p.height);dim=[p.width*s,p.height*s]}
+      if(y+(dim?dim[1]+4:0)+16>285){doc.addPage();y=15}
+      doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(nome,10,y);y+=6;
+      doc.setFont('helvetica','normal');doc.setFontSize(10);
+      const hor=id.startsWith('hor'),fuel=id.startsWith('comb');
+      const txt=fuel?(v.pct!==undefined&&v.pct!==''?v.pct+' %':'Não informado'):(v.obs?v.obs+(hor?' h':''):'Não informado');
+      doc.text(txt,10,y);y+=5;
+      if(dim){doc.addImage(v.foto,'JPEG',10,y,dim[0],dim[1]);y+=dim[1]+8}
+      else{doc.setTextColor(150);doc.text('Sem foto registrada',10,y);doc.setTextColor(30);y+=10}
+    }
+    const nome='relatorio-'+b+'-'+d+'.pdf',file=new File([doc.output('blob')],nome,{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Relatório '+b+' '+br(d)});$('msgFoto').textContent=''}
+    else{doc.save(nome);$('msgFoto').textContent='Se o PDF não baixar, use um aparelho que aceite compartilhar arquivos.'}
+  }catch(e){$('msgFoto').textContent=e&&e.name==='AbortError'?'':'Não foi possível gerar o PDF.'}
+}
+$('relatorio').onclick=relatorio;
+function ver(n){['Check','Local','Foto'].forEach(x=>{$('aba'+x).hidden=x!==n;$('tab'+x).className=x===n?'main':'';$('tab'+x).setAttribute('aria-pressed',x===n)});if(n==='Foto')fotos()}
+$('tabCheck').onclick=()=>ver('Check');$('tabLocal').onclick=()=>ver('Local');$('tabFoto').onclick=()=>ver('Foto');
+</script>
+</body>
+</html>
